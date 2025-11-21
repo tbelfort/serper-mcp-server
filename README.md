@@ -74,6 +74,8 @@ Environment variables (see `.env.example`):
 
 `SERPER_API_KEY` authenticates every Serper call. `INTER_PAGE_DELAY_MS` lets you introduce a pause between page requests if you need to respect rate limits.
 
+Environment precedence: environment variables provided by the invoking process (e.g., Claude session config) always win. The server loads `.env` with `override=False`, so `.env` only fills missing variables and cannot overwrite a key already present in the environment.
+
 ## Testing
 
 ```bash

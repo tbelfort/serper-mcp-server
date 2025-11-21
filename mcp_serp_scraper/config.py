@@ -82,10 +82,15 @@ def load_config(env_file: str | Path | None = None, *, use_default: bool = True)
     elif use_default and DEFAULT_ENV_PATH.exists():
         dotenv_path = DEFAULT_ENV_PATH
 
-    if dotenv_path:
-        load_dotenv(dotenv_path, override=True)
-    else:
-        load_dotenv(override=False)
+    preserve: dict[str, str] = {}
+    for field in _ConfigModel.model_fields.values():
+        alias = field.alias
+        if alias and (value := os.environ.get(alias)) is not None:
+            preserve[alias] = value
+
+    # Never override already-set environment variables so external callers keep precedence.
+    load_dotenv(dotenv_path, override=False)
+    os.environ.update(preserve)
 
     raw_data = _collect_env(_ConfigModel)
 

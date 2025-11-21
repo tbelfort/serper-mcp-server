@@ -1,6 +1,6 @@
 [project]
 name = "mcp-serp-scraper"
-version = "1.0.0"
+version = "1.0.1"
 description = "Model Context Protocol server that fetches Google SERP pages via Serper.dev."
 readme = "README.md"
 authors = [
